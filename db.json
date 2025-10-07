@@ -1,0 +1,51 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "imageUrl": "https://placehold.co/200",
+      "name": "Apple",
+      "count": 10,
+      "size": {
+        "width": 200,
+        "height": 200
+      },
+      "weight": "200g"
+    },
+    {
+      "id": "8253",
+      "name": "Avocado",
+      "count": 5,
+      "imageUrl": "http;",
+      "size": {
+        "width": 200,
+        "height": 200
+      },
+      "weight": "4"
+    },
+    {
+      "id": "8c1b",
+      "name": "Milk",
+      "count": 29,
+      "imageUrl": "http:",
+      "size": {
+        "width": 200,
+        "height": 200
+      },
+      "weight": "200"
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "productId": 1,
+      "description": "Nice apple",
+      "date": "12:00 07.10.2025"
+    },
+    {
+      "id": "2",
+      "productId": 1,
+      "description": "Sweet!",
+      "date": "12:30 07.10.2025"
+    }
+  ]
+}
