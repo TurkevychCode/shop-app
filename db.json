@@ -1,37 +1,15 @@
 {
   "products": [
     {
-      "id": "1",
-      "imageUrl": "https://placehold.co/200",
-      "name": "Apple",
-      "count": 10,
+      "id": "3bf5",
+      "name": "Banana",
+      "count": 2001,
+      "imageUrl": "https://winetime.com.ua/uploads/symlink/47000-48000/1585225128_63618.jpg",
       "size": {
-        "width": 200,
-        "height": 200
+        "width": 400,
+        "height": 400
       },
-      "weight": "200g"
-    },
-    {
-      "id": "8253",
-      "name": "Avocado",
-      "count": 5,
-      "imageUrl": "http;",
-      "size": {
-        "width": 200,
-        "height": 200
-      },
-      "weight": "4"
-    },
-    {
-      "id": "8c1b",
-      "name": "Milk",
-      "count": 29,
-      "imageUrl": "http:",
-      "size": {
-        "width": 200,
-        "height": 200
-      },
-      "weight": "200"
+      "weight": "500g"
     }
   ],
   "comments": [
