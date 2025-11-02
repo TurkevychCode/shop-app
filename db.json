@@ -10,6 +10,28 @@
         "height": 400
       },
       "weight": "500g"
+    },
+    {
+      "id": "634f",
+      "name": "Pizza",
+      "count": 2,
+      "imageUrl": "https://assets.surlatable.com/m/15a89c2d9c6c1345/72_dpi_webp-REC-283110_Pizza.jpg",
+      "size": {
+        "width": 500,
+        "height": 500
+      },
+      "weight": "500g"
+    },
+    {
+      "id": "6ade",
+      "name": "Apple",
+      "count": 200,
+      "imageUrl": "https://assets.clevelandclinic.org/transform/LargeFeatureImage/cd71f4bd-81d4-45d8-a450-74df78e4477a/Apples-184940975-770x533-1_jpg",
+      "size": {
+        "width": 50,
+        "height": 50
+      },
+      "weight": "60g"
     }
   ],
   "comments": [
@@ -24,6 +46,12 @@
       "productId": 1,
       "description": "Sweet!",
       "date": "12:30 07.10.2025"
+    },
+    {
+      "id": "4dd1",
+      "productId": "3bf5",
+      "description": "Cool",
+      "date": "11/2/2025, 2:17:59 PM"
     }
   ]
 }
