@@ -1,4 +1,5 @@
-import { Box, Button, Modal, TextField, Typography } from "@mui/material";
+import { Box, Button, Modal, TextField, Typography, Paper, Divider } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
 import { useState } from "react";
 import type { Product } from "../../types/models";
 
@@ -7,9 +8,11 @@ const modalStyle = {
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 400,
+  width: { xs: "90%", sm: 500 },
+  maxHeight: "90vh",
+  overflow: "auto",
   bgcolor: "background.paper",
-  borderRadius: 2,
+  borderRadius: 3,
   boxShadow: 24,
   p: 4,
 };
@@ -67,66 +70,86 @@ export const AddProductModal = ({
 
   return (
     <Modal open={open} onClose={onClose}>
-      <Box sx={modalStyle}>
-        <Typography variant="h6" mb={2}>
-          Add New Product
-        </Typography>
-        <TextField
-          label="Name"
-          fullWidth
-          margin="normal"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <TextField
-          label="Count"
-          type="number"
-          fullWidth
-          margin="normal"
-          value={count}
-          onChange={(e) => setCount(Number(e.target.value))}
-        />
-        <TextField
-          label="Image URL"
-          fullWidth
-          margin="normal"
-          value={imageUrl}
-          onChange={(e) => setImageUrl(e.target.value)}
-        />
-        <TextField
-          label="Width"
-          type="number"
-          fullWidth
-          margin="normal"
-          value={size.width}
-          onChange={(e) => setSize({ ...size, width: Number(e.target.value) })}
-        />
-        <TextField
-          label="Height"
-          type="number"
-          fullWidth
-          margin="normal"
-          value={size.height}
-          onChange={(e) => setSize({ ...size, height: Number(e.target.value) })}
-        />
-        <TextField
-          label="Weight"
-          fullWidth
-          margin="normal"
-          value={weight}
-          onChange={(e) => setWeight(e.target.value)}
-        />
-        <Button
-          variant="contained"
-          onClick={handleAddProduct}
-          sx={{ mt: 2, mr: 1 }}
-        >
-          Add
-        </Button>
-        <Button variant="outlined" onClick={onClose} sx={{ mt: 2 }}>
-          Cancel
-        </Button>
-      </Box>
+      <Paper sx={modalStyle}>
+        <Box display="flex" alignItems="center" gap={1} mb={3}>
+          <AddIcon color="primary" sx={{ fontSize: 28 }} />
+          <Typography variant="h5" fontWeight={600}>
+            Add New Product
+          </Typography>
+        </Box>
+        <Divider sx={{ mb: 3 }} />
+        <Box component="form" noValidate>
+          <TextField
+            label="Name"
+            fullWidth
+            margin="normal"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+          <TextField
+            label="Count"
+            type="number"
+            fullWidth
+            margin="normal"
+            value={count}
+            onChange={(e) => setCount(Number(e.target.value))}
+            required
+            inputProps={{ min: 0 }}
+          />
+          <TextField
+            label="Image URL"
+            fullWidth
+            margin="normal"
+            value={imageUrl}
+            onChange={(e) => setImageUrl(e.target.value)}
+            required
+            placeholder="https://example.com/image.jpg"
+          />
+          <Box display="flex" gap={2} mt={2}>
+            <TextField
+              label="Width"
+              type="number"
+              fullWidth
+              value={size.width}
+              onChange={(e) => setSize({ ...size, width: Number(e.target.value) })}
+              required
+              inputProps={{ min: 0 }}
+            />
+            <TextField
+              label="Height"
+              type="number"
+              fullWidth
+              value={size.height}
+              onChange={(e) => setSize({ ...size, height: Number(e.target.value) })}
+              required
+              inputProps={{ min: 0 }}
+            />
+          </Box>
+          <TextField
+            label="Weight"
+            fullWidth
+            margin="normal"
+            value={weight}
+            onChange={(e) => setWeight(e.target.value)}
+            required
+            placeholder="e.g., 500g"
+          />
+          <Box display="flex" justifyContent="flex-end" gap={2} mt={4}>
+            <Button variant="outlined" onClick={onClose} sx={{ borderRadius: 2 }}>
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              onClick={handleAddProduct}
+              startIcon={<AddIcon />}
+              sx={{ borderRadius: 2 }}
+            >
+              Add Product
+            </Button>
+          </Box>
+        </Box>
+      </Paper>
     </Modal>
   );
 };
